@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club de Pintura CETIS 128</title>
+
+<style>
+/* DISEÑO GENERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7efff;
+    color: #333;
+}
+
+/* MENU HORIZONTAL */
+header {
+    background: #63358c;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.menu-horizontal {
+    background: #39204f;
+    padding: 15px;
+    text-align: center;
+}
+
+.menu-horizontal a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    transition: 0.4s;
+}
+
+.menu-horizontal a:hover {
+    color: #ffcf55;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    display: flex;
+    min-height: 500px;
+}
+
+/* MENU VERTICAL */
+.menu-vertical {
+    background: #e4c8f5;
+    width: 190px;
+    padding: 20px;
+}
+
+.menu-vertical a {
+    display: block;
+    color: #39204f;
+    padding: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu-vertical a:hover {
+    background: #b77cdb;
+    color: white;
+}
+
+/* CONTENIDO */
+.contenido {
+    flex: 1;
+    padding: 25px;
+}
+
+/* MARCOS */
+.marco {
+    border: 4px solid #9b59b6;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: white;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+/* ANIMACION CSS */
+.animacion {
+    animation: aparecer 2s ease-in-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GALERIA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: 0.4s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+    opacity: 0.75;
+}
+
+/* FORMULARIO */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+}
+
+button {
+    background: #63358c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #b77cdb;
+    transform: scale(1.05);
+}
+
+/* MARCO CON TRANSPARENCIA */
+.transparencia {
+    background: rgba(155, 89, 182, 0.25);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* IMAGEN CON OPACIDAD */
+.opacidad {
+    opacity: 0.65;
+    transition: 0.4s;
+}
+
+.opacidad:hover {
+    opacity: 1;
+}
+
+/* ANCLAJES */
+html {
+    scroll-behavior: smooth;
+}
+
+/* PIE DE PAGINA */
+footer {
+    background: #39204f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* RESPONSIVA */
+@media (max-width: 700px) {
+
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .menu-vertical {
+        width: 100%;
+    }
+
+    .menu-vertical a {
+        display: inline-block;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-horizontal a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="animacion">
+    <h1>🎨 Club de Pintura CETIS 128</h1>
+    <p>¡Expresa tu creatividad y transforma tus ideas en arte!</p>
+</header>
+
+<!-- MENU HORIZONTAL -->
+<nav class="menu-horizontal">
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#galeria">Galería</a>
+    <a href="#inscripcion">Inscripción</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="contenedor">
+
+    <!-- MENU VERTICAL -->
+    <aside class="menu-vertical">
+        <h3>Menú de arte</h3>
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Sobre el club</a>
+        <a href="#galeria">Imágenes</a>
+        <a href="#audio">Música</a>
+        <a href="#video">Video</a>
+        <a href="#inscripcion">Registrarse</a>
+    </aside>
+
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="marco animacion">
+            <h2>Bienvenidos al Club de Pintura</h2>
+            <p>
+                El Club de Pintura del CETIS 128 es un espacio
+                para desarrollar la creatividad, aprender técnicas
+                artísticas y compartir el gusto por el arte.
+            </p>
+        </section>
+
+        <!-- MARCO -->
+        <section id="nosotros" class="marco">
+            <h2>Sobre nosotros</h2>
+            <p>
+                Nuestro objetivo es fomentar la expresión artística
+                mediante dibujos, pinturas y actividades creativas.
+            </p>
+
+            <div class="transparencia">
+                <h3>¡El arte es para todos!</h3>
+                <p>Descubre tu talento y deja volar tu imaginación.</p>
+            </div>
+
+            <!-- MARCO HTML IFRAME -->
+            <h3>Marco informativo</h3>
+            <iframe
+                title="Información del club"
+                srcdoc="<h2 style='color:#63358c;text-align:center'>Club de Pintura</h2><p style='text-align:center'>Crea, aprende y comparte tu talento artístico.</p>"
+                width="100%"
+                height="130">
+            </iframe>
+        </section>
+
+        <!-- GALERIA -->
+        <section id="galeria" class="marco">
+            <h2>Galería de imágenes</h2>
+
+            <div class="galeria">
+                <img class="opacidad"
+                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500"
+                alt="Materiales de pintura">
+
+                <img
+                src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=500"
+                alt="Pintura artística">
+
+                <img
+                src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500"
+                alt="Pinturas y colores">
+            </div>
+        </section>
+
+        <!-- AUDIO MP3 -->
+        <section id="audio" class="marco">
+            <h2>Música para pintar</h2>
+            <p>Escucha música mientras desarrollas tu creatividad.</p>
+
+            <audio controls>
+                <source src="horse.mp3" type="audio/mpeg">
+                Tu navegador no soporta audio.
+            </audio>
+        </section>
+
+        <!-- VIDEO -->
+        <section id="video" class="marco">
+            <h2>Video de arte</h2>
+
+            <video width="100%" controls>
+                <source src="video.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section id="inscripcion" class="marco">
+            <h2>Formulario de inscripción</h2>
+            <p>¡Inscríbete al Club de Pintura del CETIS 128!</p>
+
+            <form onsubmit="alert('Formulario de demostración. Debes conectar un servicio para guardar la inscripción.'); return false;">
+
+                <label>Nombre completo:</label>
+                <input type="text" placeholder="Escribe tu nombre" required>
+
+                <label>Correo electrónico:</label>
+                <input type="email" placeholder="Escribe tu correo" required>
+
+                <label>Grupo:</label>
+                <input type="text" placeholder="Ejemplo: 2A" required>
+
+                <label>¿Qué te interesa aprender?</label>
+                <select required>
+                    <option value="">Selecciona una opción</option>
+                    <option>Dibujo</option>
+                    <option>Pintura acrílica</option>
+                    <option>Acuarela</option>
+                    <option>Arte digital</option>
+                </select>
+
+                <label>¿Por qué quieres entrar al club?</label>
+                <textarea rows="4" placeholder="Escribe tu respuesta"></textarea>
+
+                <button type="submit">Inscribirme</button>
+
+            </form>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="marco">
+            <h2>Contacto</h2>
+            <p>Club de Pintura CETIS 128</p>
+            <p>¡El arte comienza con una idea!</p>
+        </section>
+
+    </main>
+</div>
+
+<footer>
+    <p>© 2026 Club de Pintura CETIS 128</p>
+    <p>Creado con HTML y CSS</p>
+</footer>
+
+</body>
+</html>
