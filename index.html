@@ -52,21 +52,32 @@ header {
 /* MENU VERTICAL */
 .menu-vertical {
     background: #e4c8f5;
-    width: 190px;
-    padding: 20px;
+    width: 250px;
+    min-width: 250px;
+    padding: 25px 15px;
+}
+
+.menu-vertical h3{
+    font-size: 23px;
+    text-align:center;
+    margin-bottom: 25px;
 }
 
 .menu-vertical a {
     display: block;
     color: #39204f;
-    padding: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    font-size: 18px;
     text-decoration: none;
-    transition: 0.3s;
+    border-radius: 10px;
+    transition: 0.4s;
 }
 
 .menu-vertical a:hover {
-    background: #b77cdb;
+    background: #9b59b6;
     color: white;
+    transform: translateX(5px);
 }
 
 /* CONTENIDO */
@@ -184,10 +195,13 @@ footer {
 
     .menu-vertical {
         width: 100%;
+        min-width: 100%;
     }
 
     .menu-vertical a {
         display: inline-block;
+        font-size: 16px;
+        padding: 12px;
     }
 
     .galeria {
