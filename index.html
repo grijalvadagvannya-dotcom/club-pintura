@@ -260,7 +260,6 @@ footer {
     text-align: center;
     padding: 20px;
 }
-
 /* DISEÑO PARA COMPUTADORAS */
 @media (min-width: 701px) {
 
@@ -281,7 +280,6 @@ footer {
         display: none;
     }
 }
-
 /* DISEÑO PARA CELULARES */
 @media (max-width: 700px) {
 
@@ -558,34 +556,15 @@ opcionesHorizontales.forEach(function(opcion) {
 
     opcion.addEventListener("click", function() {
 
-        if (opcion.getAttribute("href") === "#inicio") {
-
-            menuFijo.classList.remove("mostrar-boton");
-            menu.classList.add("oculto");
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-        } else {
-
-            menuFijo.classList.add("mostrar-boton");
-
-            if (esCelular()) {
-                menu.classList.add("oculto");
-            } else {
-                menu.classList.remove("oculto");
-            }
-
-        }
+        // MANTENER VISIBLE EL MENU VERTICAL
+        menuFijo.classList.add("mostrar-boton");
+        menu.classList.remove("oculto");
 
         boton.textContent = "☰ Mostrar menú";
 
     });
 
 });
-
 // MENU VERTICAL
 opcionesVerticales.forEach(function(opcion) {
 
