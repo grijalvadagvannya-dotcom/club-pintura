@@ -6,9 +6,14 @@
 <title>Club de Pintura CETIS 128</title>
 
 <style>
+
 /* DISEÑO GENERAL */
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -18,7 +23,7 @@ body {
     color: #333;
 }
 
-/* MENU HORIZONTAL */
+/* ENCABEZADO */
 header {
     background: #63358c;
     color: white;
@@ -26,6 +31,7 @@ header {
     text-align: center;
 }
 
+/* MENU HORIZONTAL */
 .menu-horizontal {
     background: #39204f;
     padding: 15px;
@@ -36,7 +42,8 @@ header {
     color: white;
     text-decoration: none;
     margin: 15px;
-    transition: 0.4s;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .menu-horizontal a:hover {
@@ -51,44 +58,108 @@ header {
     overflow: visible;
 }
 
+/* MENU LATERAL */
+.menu-fijo {
+    display: none;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+    width: 230px;
+    min-width: 230px;
+    margin: 25px 0 25px 15px;
+    z-index: 1000;
+}
+
+/* MOSTRAR MENU */
+.menu-fijo.mostrar-boton {
+    display: block;
+}
+
 /* MENU VERTICAL */
 .menu-vertical {
-    background: #e4c8f5;
-    width: 250px;
-    min-width: 250px;
-    padding: 25px 15px;
-    position: sticky;
-    top: 10px;
-    height: fit-content;
-    align-self: flex-start;
+    background: linear-gradient(160deg, #ead8f7, #d5b8ed);
+    width: 100%;
+    padding: 22px 15px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #39204f30;
+    animation: entrarizquierda 0.6s ease-out;
 }
 
-.menu-vertical h3{
-    font-size: 23px;
-    text-align:center;
-    margin-bottom: 25px;
+/* TITULO DEL MENU */
+.menu-vertical h3 {
+    text-align: center;
+    color: #39204f;
+    font-size: 21px;
+    margin-top: 5px;
+    margin-bottom: 22px;
 }
 
+/* OPCIONES DEL MENU */
 .menu-vertical a {
     display: block;
     color: #39204f;
-    padding: 16px;
-    margin-bottom: 10px;
-    font-size: 18px;
+    background: #ffffffc9;
+    padding: 15px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: bold;
     text-decoration: none;
-    border-radius: 10px;
-    transition: all 0.4s ease;
+    border-radius: 12px;
+    border-left: 4px solid transparent;
+    transition: all 0.35s ease;
 }
 
+/* EFECTO AL PASAR EL CURSOR */
 .menu-vertical a:hover {
-    background: #9b59b6;
+    background: #63358c;
     color: white;
-    transform: translateX(8px);
+    transform: translateX(7px);
+    border-left: 4px solid #ffcf55;
+    box-shadow: 0 4px 12px #39204f40;
+}
+
+/* ANIMACION DE IZQUIERDA A DERECHA */
+@keyframes entrarizquierda {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* MENU OCULTO */
+.menu-vertical.oculto {
+    display: none;
+}
+
+/* BOTON PARA CELULARES */
+#botonMenu {
+    display: none;
+    background: linear-gradient(135deg, #63358c, #9b59b6);
+    color: white;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 10px 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #39204f40;
+    transition: 0.3s;
+}
+
+#botonMenu:hover {
+    background: #39204f;
 }
 
 /* CONTENIDO */
 .contenido {
     flex: 1;
+    min-width: 0;
     padding: 25px;
 }
 
@@ -100,6 +171,7 @@ header {
     margin-bottom: 25px;
     background: white;
     box-shadow: 0 3px 10px #00000020;
+    scroll-margin-top: 20px;
 }
 
 /* ANIMACION CSS */
@@ -112,6 +184,7 @@ header {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -147,6 +220,7 @@ input, select, textarea {
     border-radius: 8px;
 }
 
+/* BOTONES */
 button {
     background: #63358c;
     color: white;
@@ -162,14 +236,14 @@ button:hover {
     transform: scale(1.05);
 }
 
-/* MARCO CON TRANSPARENCIA */
+/* TRANSPARENCIA */
 .transparencia {
     background: rgba(155, 89, 182, 0.25);
     padding: 20px;
     border-radius: 12px;
 }
 
-/* IMAGEN CON OPACIDAD */
+/* OPACIDAD */
 .opacidad {
     opacity: 0.65;
     transition: 0.4s;
@@ -177,11 +251,6 @@ button:hover {
 
 .opacidad:hover {
     opacity: 1;
-}
-
-/* ANCLAJES */
-html {
-    scroll-behavior: smooth;
 }
 
 /* PIE DE PAGINA */
@@ -192,22 +261,75 @@ footer {
     padding: 20px;
 }
 
-/* RESPONSIVA */
+/* DISEÑO PARA COMPUTADORAS */
+@media (min-width: 701px) {
+
+    .menu-fijo {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    #botonMenu {
+        display: none;
+    }
+
+    .menu-vertical {
+        display: block;
+    }
+
+    .menu-vertical.oculto {
+        display: none;
+    }
+}
+
+/* DISEÑO PARA CELULARES */
 @media (max-width: 700px) {
 
     .contenedor {
         flex-direction: column;
     }
 
-    .menu-vertical {
+    .menu-fijo {
+        position: sticky;
+        top: 5px;
         width: 100%;
         min-width: 100%;
+        margin: 0;
+        padding: 0;
+        z-index: 1000;
+    }
+
+    .menu-fijo.mostrar-boton {
+        display: block;
+    }
+
+    #botonMenu {
+        display: block;
+        width: calc(100% - 24px);
+    }
+
+    .menu-vertical {
+        width: calc(100% - 24px);
+        min-width: 0;
+        margin: 0 12px;
+        padding: 15px;
+        border-radius: 15px;
     }
 
     .menu-vertical a {
-        display: inline-block;
+        display: block;
+        text-align: center;
         font-size: 16px;
-        padding: 12px;
+        padding: 14px;
+        margin-bottom: 9px;
+    }
+
+    .menu-vertical a:hover {
+        transform: scale(1.02);
+    }
+
+    .contenido {
+        padding: 15px;
     }
 
     .galeria {
@@ -219,12 +341,13 @@ footer {
         margin: 7px;
     }
 }
+
 </style>
 </head>
 
 <body>
 
-<header class="animacion">
+<header>
     <h1>🎨 Club de Pintura CETIS 128</h1>
     <p>¡Expresa tu creatividad y transforma tus ideas en arte!</p>
 </header>
@@ -241,21 +364,30 @@ footer {
 <div class="contenedor">
 
     <!-- MENU VERTICAL -->
-    <aside class="menu-vertical">
-        <h3>Menú de arte</h3>
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Sobre el club</a>
-        <a href="#galeria">Imágenes</a>
-        <a href="#audio">Música</a>
-        <a href="#video">Video</a>
-        <a href="#inscripcion">Registrarse</a>
-    </aside>
+    <div class="menu-fijo">
+
+        <button id="botonMenu">☰ Mostrar menú</button>
+
+        <aside class="menu-vertical oculto">
+
+            <h3>🎨 Explora</h3>
+
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Sobre el club</a>
+            <a href="#galeria">Imágenes</a>
+            <a href="#audio">Música</a>
+            <a href="#video">Video</a>
+            <a href="#inscripcion">Registrarse</a>
+
+        </aside>
+    </div>
 
     <main class="contenido">
 
         <!-- INICIO -->
-        <section id="inicio" class="marco animacion">
+        <section id="inicio" class="marco">
             <h2>Bienvenidos al Club de Pintura</h2>
+
             <p>
                 El Club de Pintura del CETIS 128 es un espacio
                 para desarrollar la creatividad, aprender técnicas
@@ -263,9 +395,11 @@ footer {
             </p>
         </section>
 
-        <!-- MARCO -->
+        <!-- SOBRE NOSOTROS -->
         <section id="nosotros" class="marco">
+
             <h2>Sobre nosotros</h2>
+
             <p>
                 Nuestro objetivo es fomentar la expresión artística
                 mediante dibujos, pinturas y actividades creativas.
@@ -276,21 +410,24 @@ footer {
                 <p>Descubre tu talento y deja volar tu imaginación.</p>
             </div>
 
-            <!-- MARCO HTML IFRAME -->
             <h3>Marco informativo</h3>
+
             <iframe
                 title="Información del club"
                 srcdoc="<h2 style='color:#63358c;text-align:center'>Club de Pintura</h2><p style='text-align:center'>Crea, aprende y comparte tu talento artístico.</p>"
                 width="100%"
                 height="130">
             </iframe>
+
         </section>
 
         <!-- GALERIA -->
         <section id="galeria" class="marco">
+
             <h2>Galería de imágenes</h2>
 
             <div class="galeria">
+
                 <img class="opacidad"
                 src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500"
                 alt="Materiales de pintura">
@@ -302,33 +439,41 @@ footer {
                 <img
                 src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500"
                 alt="Pinturas y colores">
+
             </div>
         </section>
 
-        <!-- AUDIO MP3 -->
+        <!-- AUDIO -->
         <section id="audio" class="marco">
+
             <h2>Música para pintar</h2>
+
             <p>Escucha música mientras desarrollas tu creatividad.</p>
 
             <audio controls>
                 <source src="horse.mp3" type="audio/mpeg">
                 Tu navegador no soporta audio.
             </audio>
+
         </section>
 
         <!-- VIDEO -->
         <section id="video" class="marco">
+
             <h2>Video de arte</h2>
 
             <video width="100%" controls>
                 <source src="video.mp4" type="video/mp4">
                 Tu navegador no soporta video.
             </video>
+
         </section>
 
         <!-- FORMULARIO -->
         <section id="inscripcion" class="marco">
+
             <h2>Formulario de inscripción</h2>
+
             <p>¡Inscríbete al Club de Pintura del CETIS 128!</p>
 
             <form onsubmit="alert('Formulario de demostración. Debes conectar un servicio para guardar la inscripción.'); return false;">
@@ -343,6 +488,7 @@ footer {
                 <input type="text" placeholder="Ejemplo: 2A" required>
 
                 <label>¿Qué te interesa aprender?</label>
+
                 <select required>
                     <option value="">Selecciona una opción</option>
                     <option>Dibujo</option>
@@ -352,28 +498,136 @@ footer {
                 </select>
 
                 <label>¿Por qué quieres entrar al club?</label>
+
                 <textarea rows="4" placeholder="Escribe tu respuesta"></textarea>
 
                 <button type="submit">Inscribirme</button>
 
             </form>
+
         </section>
 
         <!-- CONTACTO -->
         <section id="contacto" class="marco">
+
             <h2>Contacto</h2>
+
             <p>Club de Pintura CETIS 128</p>
             <p>¡El arte comienza con una idea!</p>
+
         </section>
 
     </main>
 </div>
 
+<!-- PIE DE PAGINA -->
 <footer>
-    <p>© 2026 Club de Pintura CETIS 128</p>
-    <p>GRIJALVA DAGNINO VANNYA|IMPLEMENTA APLICACIONES WEB|5B PROGRAMACION MATUTINO</p>
+
+    <p>©️ 2026 Club de Pintura CETIS 128</p>
+
+    <p>
+        GRIJALVA DAGNINO VANNYA |
+        IMPLEMENTA APLICACIONES WEB |
+        5B PROGRAMACION MATUTINO
+    </p>
+
     <p>Creado con HTML y CSS</p>
+
 </footer>
 
+<script>
+
+// ELEMENTOS DEL MENU
+const boton = document.getElementById("botonMenu");
+const menu = document.querySelector(".menu-vertical");
+const menuFijo = document.querySelector(".menu-fijo");
+
+const opcionesHorizontales =
+document.querySelectorAll(".menu-horizontal a");
+
+const opcionesVerticales =
+document.querySelectorAll(".menu-vertical a");
+
+// COMPROBAR SI ES CELULAR
+function esCelular() {
+    return window.innerWidth <= 700;
+}
+
+// MENU HORIZONTAL
+opcionesHorizontales.forEach(function(opcion) {
+
+    opcion.addEventListener("click", function() {
+
+        if (opcion.getAttribute("href") === "#inicio") {
+
+            menuFijo.classList.remove("mostrar-boton");
+            menu.classList.add("oculto");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } else {
+
+            menuFijo.classList.add("mostrar-boton");
+
+            if (esCelular()) {
+                menu.classList.add("oculto");
+            } else {
+                menu.classList.remove("oculto");
+            }
+
+        }
+
+        boton.textContent = "☰ Mostrar menú";
+
+    });
+
+});
+
+// MENU VERTICAL
+opcionesVerticales.forEach(function(opcion) {
+
+    opcion.addEventListener("click", function(event) {
+
+        if (opcion.getAttribute("href") === "#inicio") {
+
+            event.preventDefault();
+
+            menuFijo.classList.remove("mostrar-boton");
+            menu.classList.add("oculto");
+
+            boton.textContent = "☰ Mostrar menú";
+
+            // SUBIR HASTA EL PRINCIPIO DE LA PAGINA
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } else if (esCelular()) {
+
+            // CERRAR MENU EN CELULARES
+            menu.classList.add("oculto");
+
+            boton.textContent = "☰ Mostrar menú";
+
+        }
+
+    });
+
+});
+
+// BOTON MOSTRAR Y OCULTAR
+boton.addEventListener("click", function() {
+    menu.classList.toggle("oculto");
+    if (menu.classList.contains("oculto")) {
+        boton.textContent = "☰ Mostrar menú";
+    } else {
+        boton.textContent = "✕ Ocultar menú";
+    }
+});
+</script>
 </body>
 </html>
